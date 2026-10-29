@@ -513,7 +513,8 @@ void RtspPlayer::sendPause(int type, uint32_t seekMS) {
         case type_pause: sendRtspRequest("PAUSE", _control_url, {}); break;
         // _content_base 已保留 Content-Base 末尾斜杠,PLAY 直接使用即可
         // _content_base retains the trailing slash from Content-Base, use it directly for PLAY
-        case type_play: sendRtspRequest("PLAY", _content_base); break;
+        // case type_play: sendRtspRequest("PLAY", _content_base); break;
+        case type_play:
         case type_seek: {
             std::string range_header;
             if (_range_type == "clock" && !_range_start_str.empty()) {
